@@ -2,6 +2,16 @@
 
 Embedded Assets has various plugin settings, all of which can be set using the `config/embeddedassets.php` file. Some can also be configured through the Craft control panel; navigate to **Settings &rarr; Embedded Assets** to find these settings.
 
+## `allowedVolumes`
+
+Type: `string|string[]`
+Default: `'*'`
+Available in the control panel: yes (Allowed volumes)
+
+The UIDs of the volumes that embedded assets can be saved to, or `'*'` to allow all volumes. An empty value also allows all volumes. The Embed and Replace buttons are hidden for other volumes, and requests to save an embedded asset to them are rejected.
+
+This doesn't apply to temporary upload folders, or to embedded asset JSON files that are uploaded or moved like any other file.
+
 ## `cacheDuration`
 
 Type: `int`

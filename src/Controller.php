@@ -68,6 +68,11 @@ class Controller extends BaseController
         }
 
         $folder = $this->_findFolder($folderCriteria);
+
+        if (!$this->_isVolumeAllowed($folder->volumeId)) {
+            return $this->_volumeNotAllowedResponse();
+        }
+
         $embeddedAsset = EmbeddedAssets::$plugin->methods->requestUrl($url);
         $asset = EmbeddedAssets::$plugin->methods->createAsset($embeddedAsset, $folder);
         $result = Craft::$app->getElements()->saveElement($asset);
@@ -143,6 +148,11 @@ class Controller extends BaseController
         }
 
         $folder = $this->_findFolder($folderCriteria);
+
+        if (!$this->_isVolumeAllowed($folder->volumeId) || !$this->_isVolumeAllowed($assetToReplace->volumeId)) {
+            return $this->_volumeNotAllowedResponse();
+        }
+
         $embeddedAsset = EmbeddedAssets::$plugin->methods->requestUrl($url);
         $asset = EmbeddedAssets::$plugin->methods->createAsset($embeddedAsset, $folder);
         $result = $elementsService->saveElement($asset);
@@ -238,6 +248,22 @@ class Controller extends BaseController
         $headers->set('content-type', 'text/html; charset=utf-8');
 
         return $response;
+    }
+
+    /**
+     * Returns whether embedded assets can be saved to a volume. Temporary upload folders have no volume, and are
+     * always allowed.
+     */
+    private function _isVolumeAllowed(?int $volumeId): bool
+    {
+        $volume = $volumeId ? Craft::$app->getVolumes()->getVolumeById($volumeId) : null;
+
+        return $volume === null || EmbeddedAssets::$plugin->getSettings()->isVolumeAllowed($volume->uid);
+    }
+
+    private function _volumeNotAllowedResponse(): Response
+    {
+        return $this->asErrorJson(Craft::t('embeddedassets', 'Embedded assets can’t be saved to this volume.'));
     }
 
     private function _findFolder(array $criteria): VolumeFolder

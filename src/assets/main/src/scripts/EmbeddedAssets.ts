@@ -5,6 +5,8 @@ import Modal from './Modal'
 export default class EmbeddedAssets extends Emitter {
   public modal: Modal | null
   public buttons: Button[]
+  // Handles of the volumes that embedded assets can be saved to, or `null` if all volumes are allowed
+  public allowedVolumes: string[] | null = null
   private _replaceAssetId: string
   private _currentGetActionTarget: Function
   private _preventNonWhitelistedUploads?: boolean
@@ -30,6 +32,11 @@ export default class EmbeddedAssets extends Emitter {
     if (typeof this._preventNonWhitelistedUploads === 'undefined') {
       this._preventNonWhitelistedUploads = prevent
     }
+  }
+
+  public isVolumeAllowed (handle: any): boolean {
+    // The temporary uploads source doesn't have a volume handle
+    return this.allowedVolumes === null || typeof handle !== 'string' || this.allowedVolumes.includes(handle)
   }
 
   public destroy (): void {

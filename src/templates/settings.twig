@@ -52,6 +52,17 @@
 		on: settings.disableVimeoTracking,
 	}) }}
 
+	{{ forms.checkboxSelectField({
+		label: 'Allowed volumes'|t('embeddedassets'),
+		instructions: 'The volumes that embedded assets can be saved to.'|t('embeddedassets'),
+		id: 'allowedVolumes',
+		name: 'allowedVolumes',
+		options: volumeOptions,
+		values: settings.allowsAllVolumes() ? '*' : settings.allowedVolumes,
+		showAllOption: true,
+		errors: settings.getErrors('allowedVolumes'),
+	}) }}
+
 	{{ forms.editableTableField({
 		label: "Parameters"|t('embeddedassets'),
 		instructions: "List of extra parameters and their values to be sent when retrieving embed data."|t('embeddedassets'),

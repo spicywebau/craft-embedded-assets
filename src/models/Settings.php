@@ -214,6 +214,35 @@ class Settings extends Model
     public bool $preventNonWhitelistedUploads = false;
 
     /**
+     * @var string|string[] The UIDs of the volumes embedded assets can be saved to, or `*` to allow all volumes
+     * @since 5.5.0
+     */
+    public string|array $allowedVolumes = '*';
+
+    /**
+     * Returns whether embedded assets can be saved to a volume.
+     *
+     * @param string $volumeUid
+     * @return bool
+     * @since 5.5.0
+     */
+    public function isVolumeAllowed(string $volumeUid): bool
+    {
+        return $this->allowsAllVolumes() || in_array($volumeUid, (array)$this->allowedVolumes, true);
+    }
+
+    /**
+     * Returns whether embedded assets can be saved to any volume.
+     *
+     * @return bool
+     * @since 5.5.0
+     */
+    public function allowsAllVolumes(): bool
+    {
+        return empty($this->allowedVolumes) || in_array('*', (array)$this->allowedVolumes, true);
+    }
+
+    /**
      * @inheritdoc
      */
     protected function defineBehaviors(): array
@@ -234,6 +263,7 @@ class Settings extends Model
         return [
             [['googleKey', 'facebookKey', 'referer'], StringValidator::class],
             ['parameters', 'each', 'rule' => [ParameterValidator::class]],
+            ['allowedVolumes', 'each', 'rule' => [StringValidator::class], 'when' => fn() => is_array($this->allowedVolumes)],
             [['whitelist', 'extraWhitelist'], 'each', 'rule' => [StringValidator::class]],
             [['maxAssetNameLength', 'maxFileNameLength'], 'integer', 'min' => 10],
             ['cacheDuration', 'integer', 'min' => 0],
