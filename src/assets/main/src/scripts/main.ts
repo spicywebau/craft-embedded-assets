@@ -12,6 +12,7 @@ declare global {
 
 interface EmbeddableAssetIndex {
   $uploadButton?: JQuery | null
+  $source?: JQuery | null
   settings: { criteria?: { kind?: string | string[] } }
   sourceKey: string
   sourcePath?: Array<{ folderId?: number }>
@@ -51,6 +52,9 @@ const placeButtons = (assetIndex: EmbeddableAssetIndex, state: IndexButtonState)
   }
 }
 
+const isVolumeAllowed = (assetIndex: EmbeddableAssetIndex): boolean =>
+  embeddedAssets.isVolumeAllowed(assetIndex.$source?.attr('data-volume-handle'))
+
 const resetButtons = (assetIndex: EmbeddableAssetIndex, state: IndexButtonState): void => {
   // Empty array just means no file type restrictions
   let allowedKinds = assetIndex.settings.criteria?.kind ?? []
@@ -61,7 +65,7 @@ const resetButtons = (assetIndex: EmbeddableAssetIndex, state: IndexButtonState)
 
   // We still need to check the array length, because `allowedKinds` will be an empty array if the
   // asset field had no restriction on allowed file types
-  if (allowedKinds.length > 0 && !allowedKinds.includes('json')) {
+  if ((allowedKinds.length > 0 && !allowedKinds.includes('json')) || !isVolumeAllowed(assetIndex)) {
     state.button.hide()
   } else {
     state.button.show()
@@ -142,7 +146,7 @@ const setUpIndex = (assetIndex: EmbeddableAssetIndex, $uploadButton: JQuery): vo
     const $selectedItems = assetIndex.view?.elementSelect?.$selectedItems
     const $selectedItem = $selectedItems != null && $selectedItems.length === 1 ? $selectedItems.eq(0) : null
 
-    if ($selectedItem !== null && $selectedItem.find('[data-embedded-asset]').length > 0) {
+    if ($selectedItem !== null && $selectedItem.find('[data-embedded-asset]').length > 0 && isVolumeAllowed(assetIndex)) {
       state.button.hide()
       state.replaceButton.show()
 

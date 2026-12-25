@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added the `allowedVolumes` plugin setting, which limits the volumes that embedded assets can be saved to
+
+### Fixed
+- Fixed a bug where the Embed and Replace buttons used the state of the first asset index opened on the page
+
 ## 5.4.9 - 2026-09-05
 
 ### Fixed

@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'Allowed volumes' => 'Volumes autorisés',
+    'Embedded assets can’t be saved to this volume.' => 'Les ressources intégrées ne peuvent pas être enregistrées dans ce volume.',
+    'The volumes that embedded assets can be saved to.' => 'Les volumes dans lesquels les ressources intégrées peuvent être enregistrées.',
     'An {api} key to be used as a fallback data provider.' => 'Une clef {api} à utiliser comme fournisseur de données de secours.',
     'As a security measure embed codes will not be shown.' => 'Par mesure de sécurité, les codes d’intégration ne seront pas affichés.',
     'Could not retrieve embed information.' => 'Impossible d’accéder à la ressource externe.',

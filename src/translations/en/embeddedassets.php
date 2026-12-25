@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'Allowed volumes' => 'Allowed volumes',
+    'Embedded assets can’t be saved to this volume.' => 'Embedded assets can’t be saved to this volume.',
+    'The volumes that embedded assets can be saved to.' => 'The volumes that embedded assets can be saved to.',
     'An {api} key to be used as a fallback data provider.' => 'An {api} key to be used as a fallback data provider.',
     'As a security measure embed codes will not be shown.' => 'As a security measure embed codes will not be shown.',
     'Could not retrieve embed information.' => 'Could not retrieve embed information.',

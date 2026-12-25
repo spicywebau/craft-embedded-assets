@@ -132,7 +132,35 @@ class Plugin extends BasePlugin
         
         return $viewService->renderTemplate('embeddedassets/settings', [
             'settings' => $this->getSettings(),
+            'volumeOptions' => array_map(fn($volume) => [
+                'label' => Craft::t('site', $volume->name),
+                'value' => $volume->uid,
+            ], Craft::$app->getVolumes()->getAllVolumes()),
         ]);
+    }
+
+    /**
+     * Returns the handles of the volumes embedded assets can be saved to, or `null` if all volumes are allowed.
+     *
+     * @return string[]|null
+     */
+    private function _getAllowedVolumeHandles(): ?array
+    {
+        $settings = $this->getSettings();
+
+        if ($settings->allowsAllVolumes()) {
+            return null;
+        }
+
+        $handles = [];
+
+        foreach (Craft::$app->getVolumes()->getAllVolumes() as $volume) {
+            if ($settings->isVolumeAllowed($volume->uid)) {
+                $handles[] = $volume->handle;
+            }
+        }
+
+        return $handles;
     }
     
     /**
@@ -148,6 +176,8 @@ class Plugin extends BasePlugin
                 $viewService = Craft::$app->getView();
                 $viewService->registerAssetBundle(MainAsset::class);
                 $viewService->registerJs("EmbeddedAssets.preventNonWhitelistedUploads = $prevent");
+                $allowedVolumes = Json::encode($this->_getAllowedVolumeHandles());
+                $viewService->registerJs("EmbeddedAssets.allowedVolumes = $allowedVolumes");
                 $assetManagerService = Craft::$app->getAssetManager();
                 $this->defaultThumbnailUrl = $assetManagerService->getPublishedUrl('@spicyweb/embeddedassets/resources/default-thumb.svg',
                     true);
