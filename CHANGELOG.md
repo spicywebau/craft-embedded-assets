@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed the Refresh and Replace buttons being unavailable in the asset index when `showThumbnailsInCp` was set to `false`
+
 ## 5.4.9 - 2026-09-05
 
 ### Fixed
