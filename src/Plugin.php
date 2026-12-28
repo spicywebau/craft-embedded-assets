@@ -313,7 +313,8 @@ class Plugin extends BasePlugin
             Asset::EVENT_REGISTER_HTML_ATTRIBUTES,
             function(RegisterElementHtmlAttributesEvent $event) {
                 if ($event->sender->kind === "json") {
-                    $event->htmlAttributes['data-embedded-asset'] = null;
+                    // `true` adds the attribute without a value; `null` would leave it out
+                    $event->htmlAttributes['data-embedded-asset'] = true;
                 }
             }
         );
@@ -335,7 +336,6 @@ class Plugin extends BasePlugin
                 $embeddedAsset = $this->methods->getEmbeddedAsset($event->sender);
                 
                 if ($embeddedAsset && $embeddedAsset->code && $embeddedAsset->getIsSafe()) {
-                    // Setting `null` actually adds the attribute, but doesn't include a value
                     $event->htmlAttributes['data-embedded-asset'] = $embeddedAsset->aspectRatio;
                 }
             }
